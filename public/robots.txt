@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://beacon-ai.com/sitemap.xml

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Beacon: AI-powered customer feedback tool that analyzes, categorizes, and prioritizes feedback from every channel. Turn customer insights into your growth engine.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Beacon – AI-Powered Customer Feedback Tool">
+    <meta property="og:description" content="Turn customer feedback into your growth engine. Beacon uses AI to analyze, categorize, and prioritize feedback from every channel—so you know exactly what to build next.">
+    <meta property="og:image" content="https://beacon-ai.com/images/og-image.jpg">
+    <meta property="og:url" content="https://beacon-ai.com/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Beacon – AI-Powered Customer Feedback Tool">
+    <meta name="twitter:description" content="Turn customer feedback into your growth engine. AI-powered insights for product teams.">
+    <meta name="twitter:image" content="https://beacon-ai.com/images/twitter-image.jpg">
+    <title>Beacon – AI-Powered Customer Feedback Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Beacon",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "AI-powered customer feedback tool that analyzes, categorizes, and prioritizes feedback from every channel.",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/PreOrder"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "42"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Beacon AI"
+      }
+    }
+    </script>
+    <style>
+        /* Critical above-the-fold CSS */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter Tight', sans-serif;
+            background-color: #FFFFFF;
+            color: #0F172A;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-size: 1.2rem;
+            color: #64748B;
+        }
+        .app {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .app.loaded {
+            opacity: 1;
+        }
+        .error-banner {
+            background-color: #FEF2F2;
+            color: #991B1B;
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid #FECACA;
+            font-weight: 500;
+            display: none;
+        }
+        .error-banner.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-banner" id="credential-error">Supabase credentials not injected</div>
+    <div class="loading" id="loading">Loading Beacon...</div>
+    <div class="app" id="app">
+        <!-- Auth Gate (hidden when loaded) -->
+        <div class="auth-gate" id="auth-gate">
+            <div class="auth-container">
+                <h1>Welcome to Beacon</h1>
+                <p>This is a demo landing page. No authentication required.</p>
+                <button id="demo-sign-in" class="btn btn-primary">Enter Site</button>
+            </div>
+        </div>
+
+        <!-- Main Landing Page Content -->
+        <div class="landing-content" id="landing-content" style="display: none;">
+            <header class="header">
+                <div class="container">
+                    <nav class="navbar" aria-label="Main navigation">
+                        <div class="logo">
+                            <span class="logo-icon" aria-hidden="true">🔦</span>
+                            <span class="logo-text">Beacon</span>
+                        </div>
+                        <button id="sign-out-btn" class="btn btn-ghost">Sign Out</button>
+                    </nav>
+                </div>
+            </header>
+
+            <main>
+                <!-- Hero Section -->
+                <section class="hero">
+                    <div class="container">
+                        <h1 class="hero-title">Turn Customer Feedback Into Your Growth Engine</h1>
+                        <p class="hero-subtitle">Beacon uses AI to analyze, categorize, and prioritize feedback from every channel—so you know exactly what to build next.</p>
+                        <div class="hero-form">
+                            <div class="form-container">
+                                <h2>Join the Waitlist</h2>
+                                <p>Get early access and exclusive updates.</p>
+                                <form id="waitlist-form">
+                                    <div class="form-group">
+                                        <label for="email-input" class="visually-hidden">Email Address</label>
+                                        <input type="email" id="email-input" placeholder="you@company.com" required aria-describedby="email-error">
+                                        <div class="form-error" id="email-error" role="alert"></div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Get Early Access</button>
+                                </form>
+                                <div class="form-success" id="form-success" role="alert">
+                                    <div class="success-icon" aria-hidden="true">✓</div>
+                                    <p>Thank you! You're on the list. We'll be in touch soon.</p>
+                                </div>
+                                <div class="form-error server-error" id="server-error" role="alert"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Features Section -->
+                <section class="features" aria-labelledby="features-title">
+                    <div class="container">
+                        <h2 id="features-title" class="section-title">Why Beacon Stands Out</h2>
+                        <p class="section-subtitle">Built for product teams who want to move faster, with confidence.</p>
+                        <div class="features-grid">
+                            <article class="feature-card">
+                                <div class="feature-icon" aria-hidden="true">🤖</div>
+                                <h3>AI‑Powered Insights</h3>
+                                <p>Automatically categorize thousands of feedback items into themes, sentiment, and urgency—no manual tagging.</p>
+                            </article>
+                            <article class="feature-card">
+                                <div class="feature-icon" aria-hidden="true">📊</div>
+                                <h3>Real‑Time Dashboards</h3>
+                                <p>See what matters most with live dashboards that update as new feedback arrives from support, social, and reviews.</p>
+                            </article>
+                            <article class="feature-card">
+                                <div class="feature-icon" aria-hidden="true">🔄</div>
+                                <h3>Seamless Integration</h3>
+                                <p>Connect Slack, Intercom, Zendesk, and more in minutes. Beacon works where your team already does.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Testimonials Section -->
+                <section class="testimonials" aria-labelledby="testimonials-title">
+                    <div class="container">
+                        <h2 id="testimonials-title" class="section-title">Loved by Product Leaders</h2>
+                        <p class="section-subtitle">See how teams are already using Beacon to make smarter decisions.</p>
+                        <div class="testimonials-grid">
+                            <blockquote class="testimonial-card">
+                                <div class="testimonial-quote">“Beacon cut our feedback triage time by 80%. We now ship features that actually move the needle.”</div>
+                                <div class="testimonial-author">
+                                    <div class="author-name">Alex Morgan</div>
+                                    <div class="author-role">Head of Product, TechFlow</div>
+                                </div>
+                            </blockquote>
+                            <blockquote class="testimonial-card">
+                                <div class="testimonial-quote">“The AI clustering is scarily accurate. It’s like having an extra PM on the team.”</div>
+                                <div class="testimonial-author">
+                                    <div class="author-name">Sam Rivera</div>
+                                    <div class="author-role">Product Manager, GrowthLab</div>
+                                </div>
+                            </blockquote>
+                            <blockquote class="testimonial-card">
+                                <div class="testimonial-quote">“We went from reactive to proactive. Beacon surfaces trends before they become support tickets.”</div>
+                                <div class="testimonial-author">
+                                    <div class="author-name">Jordan Lee</div>
+                                    <div class="author-role">CPO, Nimbus Inc.</div>
+                                </div>
+                            </blockquote>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Final CTA Section -->
+                <section class="cta" aria-labelledby="cta-title">
+                    <div class="container">
+                        <h2 id="cta-title" class="section-title">Ready to See the Signal Through the Noise?</h2>
+                        <p class="section-subtitle">Join hundreds of forward‑thinking teams who use Beacon to build what customers truly want.</p>
+                        <div class="cta-form">
+                            <form id="cta-waitlist-form">
+                                <div class="form-group-inline">
+                                    <label for="cta-email-input" class="visually-hidden">Email Address</label>
+                                    <input type="email" id="cta-email-input" placeholder="Enter your work email" required aria-describedby="cta-email-error">
+                                    <button type="submit" class="btn btn-primary" id="cta-submit-btn">Join Waitlist</button>
+                                </div>
+                                <div class="form-error" id="cta-email-error" role="alert"></div>
+                            </form>
+                            <div class="form-success" id="cta-form-success" role="alert">
+                                <div class="success-icon" aria-hidden="true">✓</div>
+                                <p>You're on the list! We'll be in touch soon.</p>
+                            </div>
+                            <div class="form-error server-error" id="cta-server-error" role="alert"></div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="footer">
+                <div class="container">
+                    <p>© 2023 Beacon AI. All rights reserved. This is a demo project.</p>
+                    <p class="footer-note">Built with Supabase & vanilla JavaScript.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
